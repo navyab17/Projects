@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather</title>
+<link rel="stylesheet" href="style.css">
+<div class="bg">
+  <div class="stars" id="stars"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+</div>
+
+<div class="app">
+  <header>
+    <div class="app-title">Weather Report</div>
+  </header>
+
+  <div class="search-bar">
+    <input class="search-input" id="cityInput" type="text" placeholder="Search city... (e.g. Mumbai, Tokyo)" />
+    <div class="unit-toggle">
+      <button class="unit-btn active" id="btnC" onclick="setUnit('C')">°C</button>
+      <button class="unit-btn" id="btnF" onclick="setUnit('F')">°F</button>
+    </div>
+    <button class="search-btn" onclick="fetchWeather()">Search</button>
+  </div>
+
+  <div class="error-msg" id="errorMsg">❌ City not found. Please check the spelling and try again.</div>
+  <div class="loading" id="loading"><div class="spinner"></div>Fetching weather data...</div>
+
+  <div id="weatherDisplay" style="display:none;">
+    <div class="main-card">
+      <div class="city-row">
+        <div>
+          <div class="city-name" id="cityName">Mumbai</div>
+          <div class="city-date" id="cityDate"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem;">
+          <div class="weather-icon-big" id="weatherIconBig">⛅</div>
+        </div>
+      </div>
+      <div class="temp-row">
+        <div class="temp-main" id="tempMain">28</div>
+        <div class="temp-unit" id="tempUnit">°C</div>
+      </div>
+      <div class="condition" id="conditionText">Partly Cloudy</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">💧</div>
+          <div class="stat-label">Humidity</div>
+          <div class="stat-value" id="statHumidity">72%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💨</div>
+          <div class="stat-label">Wind</div>
+          <div class="stat-value" id="statWind">14 km/h</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👁️</div>
+          <div class="stat-label">Visibility</div>
+          <div class="stat-value" id="statVis">8 km</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="forecast-title">5-day forecast</div>
+      <div class="forecast-row" id="forecastRow"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
+</div>

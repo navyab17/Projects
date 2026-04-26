@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do App</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<div class="app-container">
+  <div class="app-header">
+    <h1 class="app-title">To<span>Do List</span></h1>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-card"><div class="stat-num accent" id="statTotal">0</div><div class="stat-label">Total</div></div>
+    <div class="stat-card"><div class="stat-num green" id="statDone">0</div><div class="stat-label">Done</div></div>
+    <div class="stat-card"><div class="stat-num yellow" id="statPending">0</div><div class="stat-label">Pending</div></div>
+  </div>
+
+  <div class="input-card">
+    <div class="input-row">
+      <input class="task-input" id="taskInput" type="text" placeholder="Add a new task..." maxlength="120">
+      <button class="add-btn" onclick="addTask()">+ Add</button>
+    </div>
+    <div class="meta-row">
+      <select class="meta-select" id="prioritySelect">
+        <option value="medium">🟡 Medium Priority</option>
+        <option value="high">🔴 High Priority</option>
+        <option value="low">🟢 Low Priority</option>
+      </select>
+      <select class="meta-select" id="categorySelect">
+        <option value="Personal">Personal</option>
+        <option value="Work">Work</option>
+        <option value="Study">Study</option>
+        <option value="Health">Health</option>
+        <option value="Shopping">Shopping</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <button class="ftab active" onclick="setFilter('all',this)">All</button>
+    <button class="ftab" onclick="setFilter('pending',this)">Pending</button>
+    <button class="ftab" onclick="setFilter('done',this)">Completed</button>
+    <button class="ftab" onclick="setFilter('high',this)">🔴 High</button>
+    <button class="ftab" onclick="setFilter('Work',this)">Work</button>
+    <button class="ftab" onclick="setFilter('Study',this)">Study</button>
+  </div>
+
+  <div class="tasks-container" id="taskList"></div>
+
+  <div class="bottom-bar">
+    <button class="clear-btn" onclick="clearCompleted()">Clear completed</button>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
+</div>

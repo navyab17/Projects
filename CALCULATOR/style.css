@@ -1,0 +1,58 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #1a1a2e;
+    --surface: #16213e;
+    --card: #0f3460;
+    --display-bg: #0a0a1a;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #e94560;
+    --accent2: #533483;
+    --op-bg: #1a3a5c;
+    --num-bg: #1e2d4a;
+    --eq-bg: #e94560;
+    --border: rgba(255,255,255,0.06);
+  }
+  body { font-family: 'Nunito', sans-serif; background: var(--bg); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+
+  .calc-wrap { display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+  .calc-title { font-size: 1.5rem; font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text); }
+  .calc-title span { color: var(--accent); }
+
+  /* CALCULATOR */
+  .calculator { background: var(--surface); border-radius: 28px; padding: 1.5rem; width: 320px; box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px var(--border); position: relative; overflow: hidden; }
+  .calculator::before { content: ''; position: absolute; top: -60px; right: -60px; width: 180px; height: 180px; background: radial-gradient(circle, rgba(233,69,96,0.15), transparent 60%); pointer-events: none; }
+
+  /* DISPLAY */
+  .display { background: var(--display-bg); border-radius: 16px; padding: 1.2rem 1.4rem; margin-bottom: 1.2rem; min-height: 110px; display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid rgba(255,255,255,0.05); position: relative; }
+  .history-display { font-family: 'Share Tech Mono', monospace; font-size: 0.78rem; color: var(--muted); min-height: 1.2rem; text-align: right; margin-bottom: 0.3rem; letter-spacing: 0.05em; }
+  .main-display { font-family: 'Share Tech Mono', monospace; font-size: 2.4rem; color: var(--text); text-align: right; letter-spacing: -0.02em; line-height: 1; word-break: break-all; transition: font-size 0.1s; }
+  .main-display.small { font-size: 1.6rem; }
+  .cursor { display: inline-block; width: 2px; height: 1.8rem; background: var(--accent); animation: blink 1s step-end infinite; vertical-align: text-bottom; margin-left: 2px; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .mode-badge { position: absolute; top: 0.6rem; left: 0.8rem; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+
+  /* BUTTONS */
+  .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+  .btn { border: none; border-radius: 14px; font-family: 'Nunito', sans-serif; font-size: 1.1rem; font-weight: 700; cursor: pointer; height: 62px; display: flex; align-items: center; justify-content: center; transition: transform 0.1s, box-shadow 0.1s, background 0.15s; position: relative; overflow: hidden; user-select: none; }
+  .btn:active { transform: scale(0.94); }
+  .btn::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0.08); opacity: 0; transition: opacity 0.15s; }
+  .btn:hover::after { opacity: 1; }
+
+  .btn-num { background: var(--num-bg); color: var(--text); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+  .btn-op { background: var(--op-bg); color: #7dd3fc; font-size: 1.2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+  .btn-clear { background: rgba(233,69,96,0.15); color: var(--accent); font-size: 0.9rem; }
+  .btn-clear:hover::after { background: rgba(233,69,96,0.1); opacity: 1; }
+  .btn-eq { background: var(--eq-bg); color: white; font-size: 1.4rem; box-shadow: 0 4px 20px rgba(233,69,96,0.4); }
+  .btn-eq:hover { box-shadow: 0 6px 28px rgba(233,69,96,0.6); }
+  .btn-zero { grid-column: span 2; justify-content: flex-start; padding-left: 1.5rem; }
+  .btn-spec { background: rgba(83,52,131,0.3); color: #c4b5fd; }
+
+  /* HISTORY */
+  .history-panel { background: var(--surface); border-radius: 16px; padding: 1rem 1.25rem; width: 320px; border: 1px solid var(--border); }
+  .history-title { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+  .hist-list { display: flex; flex-direction: column; gap: 0.4rem; max-height: 120px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .hist-item { font-family: 'Share Tech Mono', monospace; font-size: 0.82rem; color: var(--muted); display: flex; justify-content: space-between; padding: 0.3rem 0.5rem; border-radius: 6px; cursor: pointer; transition: background 0.15s; }
+  .hist-item:hover { background: rgba(255,255,255,0.05); }
+  .hist-item .result { color: var(--text); font-weight: 600; }
+  .no-history { font-size: 0.8rem; color: var(--muted); text-align: center; padding: 0.5rem; }

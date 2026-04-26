@@ -1,0 +1,93 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #080a0f;
+    --surface: #0d1117;
+    --card: #161b22;
+    --border: rgba(255,255,255,0.07);
+    --accent: #00ff88;
+    --accent2: #00b8ff;
+    --red: #ff4757;
+    --text: #e6edf3;
+    --muted: rgba(230,237,243,0.45);
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; }
+
+  /* SCANLINES overlay */
+  body::before { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,136,0.01) 2px, rgba(0,255,136,0.01) 4px); pointer-events: none; z-index: 999; }
+
+  .app { width: 100%; max-width: 600px; }
+
+  /* PAGE TITLE */
+  .page-title { text-align: center; margin-bottom: 2rem; }
+  .page-title h1 { font-family: 'Orbitron', monospace; font-size: 1.4rem; font-weight: 900; letter-spacing: 0.3em; color: var(--accent); text-shadow: 0 0 20px rgba(0,255,136,0.4); }
+  .page-title p { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.3rem; }
+
+  /* MODE TABS */
+  .mode-tabs { display: flex; background: var(--card); border-radius: 12px; padding: 4px; margin-bottom: 2rem; border: 1px solid var(--border); }
+  .mode-tab { flex: 1; background: transparent; border: none; color: var(--muted); padding: 0.65rem; border-radius: 9px; font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.2s; letter-spacing: 0.05em; }
+  .mode-tab.active { background: var(--surface); color: var(--accent); box-shadow: 0 0 16px rgba(0,255,136,0.15); border: 1px solid rgba(0,255,136,0.2); }
+
+  /* CLOCK SECTION */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+  /* CLOCK DISPLAY */
+  .clock-card { background: var(--card); border-radius: 20px; padding: 2.5rem; border: 1px solid var(--border); text-align: center; margin-bottom: 1.5rem; position: relative; overflow: hidden; }
+  .clock-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(0,255,136,0.05) 0%, transparent 60%); pointer-events: none; }
+
+  .clock-time { font-family: 'Orbitron', monospace; font-size: clamp(3rem, 12vw, 6rem); font-weight: 900; letter-spacing: 0.05em; line-height: 1; color: var(--accent); text-shadow: 0 0 30px rgba(0,255,136,0.5), 0 0 60px rgba(0,255,136,0.2); }
+  .clock-ampm { font-family: 'Orbitron', monospace; font-size: 1.2rem; color: var(--muted); letter-spacing: 0.2em; margin-top: 0.5rem; }
+  .clock-date { font-size: 0.9rem; color: var(--muted); margin-top: 1rem; letter-spacing: 0.1em; }
+
+  /* ANALOG CLOCK */
+  .analog-wrap { display: flex; justify-content: center; margin-bottom: 1.5rem; }
+  .analog-clock { width: 200px; height: 200px; border-radius: 50%; background: var(--card); border: 2px solid rgba(0,255,136,0.2); position: relative; box-shadow: 0 0 40px rgba(0,255,136,0.1), inset 0 0 20px rgba(0,0,0,0.3); }
+  .clock-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 10px; height: 10px; background: var(--accent); border-radius: 50%; z-index: 10; box-shadow: 0 0 8px var(--accent); }
+  .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; border-radius: 4px 4px 0 0; }
+  .hour-hand { width: 4px; height: 55px; margin-left: -2px; background: var(--text); }
+  .min-hand { width: 3px; height: 70px; margin-left: -1.5px; background: var(--accent2); box-shadow: 0 0 6px var(--accent2); }
+  .sec-hand { width: 2px; height: 80px; margin-left: -1px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .clock-tick { position: absolute; top: 5px; left: 50%; transform-origin: bottom center; }
+  .tick-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.3); border-radius: 50%; margin-left: -2px; }
+  .tick-dot.major { width: 6px; height: 6px; background: rgba(0,255,136,0.6); margin-left: -3px; }
+
+  /* WORLD CLOCKS */
+  .world-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; }
+  .world-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; text-align: center; }
+  .world-city { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+  .world-time { font-family: 'Orbitron', monospace; font-size: 1.1rem; font-weight: 700; color: var(--accent2); }
+  .world-date { font-size: 0.68rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* STOPWATCH */
+  .sw-display { background: var(--card); border-radius: 20px; padding: 2.5rem; border: 1px solid var(--border); text-align: center; margin-bottom: 1.5rem; position: relative; overflow: hidden; }
+  .sw-display::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(0,184,255,0.05) 0%, transparent 60%); pointer-events: none; }
+  .sw-time { font-family: 'Orbitron', monospace; font-size: clamp(2.5rem, 10vw, 5rem); font-weight: 900; letter-spacing: 0.03em; color: var(--accent2); text-shadow: 0 0 30px rgba(0,184,255,0.5); }
+  .sw-ms { font-family: 'Orbitron', monospace; font-size: 1.8rem; color: var(--muted); vertical-align: super; font-size: 1.4rem; }
+  .sw-status { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 0.75rem; }
+  .sw-status.running { color: var(--accent); }
+
+  /* CONTROLS */
+  .controls { display: flex; gap: 0.75rem; justify-content: center; margin-bottom: 1.5rem; }
+  .ctrl-btn { padding: 0.75rem 2rem; border-radius: 12px; font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.15s; border: 1.5px solid; letter-spacing: 0.05em; }
+  .btn-start { background: rgba(0,255,136,0.1); border-color: var(--accent); color: var(--accent); }
+  .btn-start:hover { background: rgba(0,255,136,0.2); box-shadow: 0 0 16px rgba(0,255,136,0.3); }
+  .btn-stop { background: rgba(255,71,87,0.1); border-color: var(--red); color: var(--red); }
+  .btn-stop:hover { background: rgba(255,71,87,0.2); }
+  .btn-lap { background: rgba(0,184,255,0.1); border-color: var(--accent2); color: var(--accent2); }
+  .btn-lap:hover { background: rgba(0,184,255,0.2); }
+  .btn-reset { background: rgba(255,255,255,0.05); border-color: var(--border); color: var(--muted); }
+  .btn-reset:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+
+  /* LAPS */
+  .laps-header { display: flex; justify-content: space-between; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 0.5rem 1rem; border-bottom: 1px solid var(--border); }
+  .laps-list { max-height: 220px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+  .lap-item { display: flex; justify-content: space-between; align-items: center; padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.88rem; transition: background 0.15s; }
+  .lap-item:hover { background: rgba(255,255,255,0.03); }
+  .lap-num { color: var(--muted); font-size: 0.8rem; }
+  .lap-time { font-family: 'Orbitron', monospace; font-size: 0.92rem; color: var(--text); }
+  .lap-diff { font-size: 0.78rem; }
+  .lap-diff.fast { color: var(--accent); }
+  .lap-diff.slow { color: var(--red); }
+  .lap-best { background: rgba(0,255,136,0.05); }
+  .no-laps { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.85rem; }

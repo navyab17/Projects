@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Signup</title>
+<link rel="stylesheet" href="style.css">
+<div class="bg-circles">
+  <div class="circle c1"></div>
+  <div class="circle c2"></div>
+  <div class="circle c3"></div>
+</div>
+
+<div class="auth-card">
+  <!-- LOGO -->
+  <div class="logo">
+    <div class="logo-icon">📄</div>
+    <div class="logo-name">Log In</div>
+  </div>
+
+  <!-- TAB BAR -->
+  <div class="tab-bar">
+    <button class="tab-btn active" id="loginTab" onclick="switchTab('login')">Sign In</button>
+    <button class="tab-btn" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+  </div>
+
+  <!-- SUCCESS SCREEN -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon" id="successIcon">✅</div>
+    <h2 id="successTitle">Welcome back!</h2>
+    <p id="successMsg">You've signed in successfully.</p>
+    <button class="back-btn" onclick="resetForms()">← Back to Auth</button>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div class="form active" id="loginForm">
+    <div class="field">
+      <label>Email Address</label>
+      <div class="input-wrap">
+        <span class="input-icon">✉️</span>
+        <input type="email" id="loginEmail" placeholder="you@example.com">
+      </div>
+      <div class="field-error" id="loginEmailErr">Please enter a valid email address.</div>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <div class="input-wrap">
+        <span class="input-icon">🔒</span>
+        <input type="password" id="loginPassword" placeholder="Enter your password">
+        <span class="toggle-pw" onclick="togglePw('loginPassword', this)">👁️</span>
+      </div>
+      <div class="field-error" id="loginPassErr">Password must be at least 6 characters.</div>
+    </div>
+    <div class="extras-row">
+      <div class="remember-wrap">
+        <input type="checkbox" id="rememberMe">
+        <label for="rememberMe">Remember me</label>
+      </div>
+      <span class="forgot-link" onclick="showForgot()">Forgot password?</span>
+    </div>
+    <button class="submit-btn" id="loginBtn" onclick="handleLogin()">Sign In →</button>
+    <div class="divider"><span>or continue with</span></div>
+    <div class="social-row">
+      <button class="social-btn" onclick="socialLogin('Google')">🌐 Google</button>
+      <button class="social-btn" onclick="socialLogin('GitHub')">⚫ GitHub</button>
+    </div>
+
+  </div>
+
+  <!-- SIGNUP FORM -->
+  <div class="form" id="signupForm">
+    <div class="field">
+      <label>Full Name</label>
+      <div class="input-wrap">
+        <span class="input-icon">👤</span>
+        <input type="text" id="signupName" placeholder="John Doe" oninput="validateName()">
+      </div>
+      <div class="field-error" id="signupNameErr">Name must be at least 2 characters.</div>
+    </div>
+    <div class="field">
+      <label>Email Address</label>
+      <div class="input-wrap">
+        <span class="input-icon">✉️</span>
+        <input type="email" id="signupEmail" placeholder="you@example.com" oninput="validateEmail('signupEmail','signupEmailErr','signupEmailOk')">
+      </div>
+      <div class="field-error" id="signupEmailErr">Please enter a valid email address.</div>
+      <div class="field-success" id="signupEmailOk">✓ Looks good!</div>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <div class="input-wrap">
+        <span class="input-icon">🔒</span>
+        <input type="password" id="signupPassword" placeholder="Create a strong password" oninput="checkStrength()">
+        <span class="toggle-pw" onclick="togglePw('signupPassword', this)">👁️</span>
+      </div>
+      <div class="field-error" id="signupPassErr">Password must be at least 8 characters.</div>
+      <div class="strength-wrap" id="strengthWrap">
+        <div class="strength-bars"><div class="strength-bar"></div><div class="strength-bar"></div><div class="strength-bar"></div><div class="strength-bar"></div></div>
+        <div class="strength-label" id="strengthLabel">Weak</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Confirm Password</label>
+      <div class="input-wrap">
+        <span class="input-icon">🔐</span>
+        <input type="password" id="signupConfirm" placeholder="Repeat your password" oninput="validateConfirm()">
+      </div>
+      <div class="field-error" id="signupConfirmErr">Passwords don't match.</div>
+      <div class="field-success" id="signupConfirmOk">✓ Passwords match!</div>
+    </div>
+    <button class="submit-btn" id="signupBtn" onclick="handleSignup()">Create Account →</button>
+    <div class="terms-note">By signing up, you agree to our <span>Terms</span> and <span>Privacy Policy</span>.</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
+</div>
